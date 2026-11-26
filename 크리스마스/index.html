@@ -338,7 +338,9 @@ body.mobile #toasts{top:72px}
   </div>
   <div class="help upd">
     <div style="opacity:.75;font-size:12px">버전 = v연도.업데이트 순서</div>
-    <h4>🆕 v26.300 — 🪖 CLKKY Military 간판 · 🚑 구급차 안 고침 · 🚁 진짜 헬기 · 🩸 쓰러짐 글씨 고침</h4>
+    <h4>🆕 v26.301 — ⏰ 보호자 게임 시간 · 🚫 채팅 금지어 검사</h4>
+    <ul><li>⏰ 로그인한 계정은 게임 화면이 보이는 동안 1분마다 겜벗 서버에 게임 시간을 알려요 · 보호자가 정한 시간이 끝나면 「⏰ 까닭」 창이 뜨고 게임이 멈춰요 (💾 저장하고 나가기 · 보호자가 시간을 늘리면 저절로 풀림)</li><li>🚫 멀티 채팅 · /say 는 보내기 전에 겜벗 서버의 금지어 검사를 받아요 · 걸리면 안 보내지고 까닭이 떠요</li></ul>
+    <h4>v26.300 — 🪖 CLKKY Military 간판 · 🚑 구급차 안 고침 · 🚁 진짜 헬기 · 🩸 쓰러짐 글씨 고침</h4>
     <ul><li>🪖 입대소 쪽 큰 간판 CLKKY ARMY → <b>CLKKY Military</b></li><li>🚑 구급차 뒤 칸이 꽉 찬 상자여서, 들것에 누운 환자 · 뒷자리 의무병 눈에 빨간 바닥 · 「구급차」 글씨가 보이던 것 고침 · 이제 속이 빈 칸 (바닥 · 벽 · 지붕) · 빨간 줄은 바깥에만</li><li>🚁 군사기지 구급차 주차장 · 헬기장 · 의무 헬기장의 <b>블록 덩어리 탈것</b>을 지우고 그 자리에 <b>진짜 구급차 2대 · 헬기 2대</b>를 놓아요 (한 번 · 저절로)</li><li>🩸 「쓰러졌어요」 화면에서 큰 글씨와 설명이 옆으로 겹쳐 보이던 것 고침</li><li>🚑 AI 구급차가 벽을 박고, 막히면 벽 · 지붕 위로 순간이동하던 것 고침 · 이제 <b>길 찾기</b>로 벽 · 건물을 돌아가고 (한 칸 턱은 오르내림), 막혀도 그 길 위로만 건너뛰어요 · 병원은 건물 안 의무병 자리가 아니라 <b>건물 밖 길</b>에 세우고 환자만 의무병 곁에 내려 줘요</li></ul>
     <h4>v26.299 — ⬛ 판 구멍은 네모 · 허공에 뜬 갈색 천 같은 흙 고침</h4>
     <ul><li>⬛ 땅을 파거나 블록을 놓으면 그 둘레 흙 · 돌은 둥근 곡면이 아니라 <b>네모 블록</b>으로 그려져요 (판 구멍이 네모 · 건물과 땅이 만나는 곳도 칸 모양)</li><li>🟫 허공에 혼자 떠 있는 흙 · 돌 (이웃이 1칸 이하)이 둥글게 구겨진 <b>갈색 천</b>처럼 보이던 버그 고침 · 이제 그냥 네모 블록이라 보이고 캘 수 있어요</li><li>⛰ 손대지 않은 언덕 · 동굴은 예전처럼 매끈한 곡면</li></ul>
@@ -2339,7 +2341,9 @@ const HELP_EN=`
 `;
 const UPD_EN=`
     <div style="opacity:.75;font-size:12px">Version = v(year).(update number)</div>
-    <h4>🆕 v26.300 — 🪖 CLKKY Military sign · 🚑 Ambulance interior · 🚁 Real helicopters · 🩸 Downed text</h4>
+    <h4>🆕 v26.301 — ⏰ Guardian play time · 🚫 Chat word filter</h4>
+    <ul><li>⏰ Logged-in accounts report play time to the 겜벗 server once a minute while the game is on screen · when the guardian's time runs out a 「⏰ reason」 window appears and the game stops (💾 save and quit · it unlocks by itself if the guardian adds time)</li><li>🚫 Multiplayer chat and /say are checked by the 겜벗 server's word filter before sending · blocked messages aren't sent and the reason is shown</li></ul>
+    <h4>v26.300 — 🪖 CLKKY Military sign · 🚑 Ambulance interior · 🚁 Real helicopters · 🩸 Downed text</h4>
     <ul><li>🪖 The big CLKKY ARMY sign by the enlistment office now reads <b>CLKKY Military</b></li><li>🚑 The ambulance's rear was a solid box, so a patient on the stretcher or a medic in the back saw a red floor and 「구급차」 text · it's now hollow (floor · walls · roof) with the red stripe only on the outside</li><li>🚁 The <b>block-built vehicles</b> at the base's ambulance parking, helipad and medical helipad are removed and replaced with <b>2 real ambulances and 2 real helicopters</b> (once, automatically)</li><li>🩸 On the downed screen the big text and the explanation no longer overlap side by side</li><li>🚑 AI ambulances rammed walls and teleported onto walls and roofs when stuck · they now use <b>pathfinding</b> to drive around walls and buildings (climbing 1-block steps) and only skip ahead along that path when stuck · at the hospital they park on <b>the road outside</b> instead of the medic's spot inside the building, and only the patient is dropped beside the medic</li></ul>
     <h4>v26.299 — ⬛ Dug holes are square · floating "brown cloth" dirt fixed</h4>
     <ul><li>⬛ Dirt and stone around anything you dig or place are drawn as <b>square blocks</b> instead of a rounded surface (holes are square · buildings meet the ground on the grid)</li><li>🟫 Lone floating dirt or stone (1 neighbor or fewer) showed up as a crumpled <b>brown cloth</b> · it's now a normal block you can see and mine</li><li>⛰ Untouched hills and caves keep their smooth surface</li></ul>
@@ -6315,6 +6319,19 @@ setInterval(()=>{const n=Date.now(),g=n-tick;tick=n;if(g>3000||!vis||!run)last=n
 }
 async function cbApi(body){let r,d={};try{r=await fetch(CB_API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});}catch(e){throw new Error(CB_ONSITE?'서버에 연결하지 못했어요 (인터넷을 확인해 주세요)':'이 미리보기(아티팩트)에서는 서버에 연결할 수 없어요 — <a href="https://korean568.github.io/cavebuild/?play=1" target="_blank" style="color:#ffe066">게임 주소</a>에서 로그인해 주세요');}
   try{d=await r.json();}catch(e){}if(!r.ok||d.error)throw new Error(d.error||('서버 오류 '+r.status));return d;}
+// ⏰ 보호자가 정한 게임 시간 (겜벗 계정 서버 ag_tick · 블로그 세션 요청): 게임 화면이 보이는 동안 1분마다 알림 → ok:false 면 「⏰ 까닭」 창을 띄우고 게임을 멈춤 (나중에 ok 가 오면 저절로 풀림 · 로그인이 끝난 401 은 막지 않음)
+let AG_STOP='',agIv=0;
+function agBlock(why){AG_STOP=String(why||'오늘 게임 시간을 다 썼어요');paused=true;try{if(document.pointerLockElement)document.exitPointerLock();}catch(e){}
+  let el=$('agStop');if(!el){el=document.createElement('div');el.id='agStop';el.style.cssText='position:fixed;inset:0;z-index:9000;background:rgba(10,12,20,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px;color:#fff;font:bold 24px sans-serif;text-align:center';document.body.appendChild(el);}
+  el.innerHTML=`<div style="max-width:92vw">⏰ ${mpEsc(AG_STOP)}</div><button id="agQuit" style="font:bold 16px sans-serif;padding:10px 20px;border:0;border-radius:10px;cursor:pointer">💾 저장하고 나가기</button>`;$('agQuit').onclick=()=>{try{$('btnQuit').click();}catch(e){}};}
+function agUnblock(){if(!AG_STOP)return;AG_STOP='';const el=$('agStop');if(el)el.remove();}
+function agAsk(action){const t=accToken();if(!t||!CB_ONSITE)return;
+  fetch(CB_API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(action==='ag_check'?{action,token:t,age:0}:{action,token:t,game:'cavebuild'})})
+    .then(r=>r.status===401?null:r.json()).then(d=>{if(!d)return;if(d.ok===false)agBlock(d.why);else if(d.ok)agUnblock();}).catch(()=>{});}
+function agStart(){agAsk('ag_check');if(!agIv)agIv=setInterval(()=>{if(running&&document.visibilityState==='visible')agAsk('ag_tick');},60000);}
+// 🚫 금지어 검사 (겜벗 서버 fl_check · 로그인 필요 없음): 채팅 · /say 를 내보내기 전에 물어봄 → ok:false 면 막고 까닭을 보여 줌 (서버에 못 닿으면 그냥 보냄)
+function flCheck(t){if(!CB_ONSITE)return Promise.resolve({ok:true});
+  return fetch(CB_API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'fl_check',text:String(t).slice(0,2000)})}).then(r=>r.json()).then(d=>d&&d.ok===false?{ok:false,why:String(d.why||'보낼 수 없는 말이 들어 있어요')}:{ok:true}).catch(()=>({ok:true}));}
 function accToken(){try{return localStorage.getItem(TKEY)||'';}catch(e){return '';}}
 function accSave(user,token){ACC=user;try{if(token)localStorage.setItem(TKEY,token);localStorage.setItem(ACCK,JSON.stringify(user));localStorage.setItem(NKEY,user.nick);}catch(e){}NICK=user.nick;}
 function legacyOwned(nick){try{const w=JSON.parse(localStorage.getItem('cavebuild-wardrobe')||'{}')||{},o=w.owned||{};return [...new Set([...(o[nick]||[]),...(w.unlocked||[])])];}catch(e){return [];}} // 서버로 옮기기 전 이 PC에서 얻은 망토 → 계정에 합침
@@ -9377,7 +9394,7 @@ function findSpawn(){
   for(let r=0;r<600;r+=8)for(let a=0;a<8;a++){const x=Math.round(Math.cos(a*.785)*r),z=Math.round(Math.sin(a*.785)*r);const t=terrainAt(x,z);if(t.h>SEA+2&&t.h<48&&!t.desert)return {x:x+.5,z:z+.5,h:t.h};}
   return {x:.5,z:.5,h:40};
 }
-function startWorld(save,onOk){refreshWard();modRespawn=null; // 탈의실에서 고른 캐릭터 · 망토
+function startWorld(save,onOk){refreshWard();modRespawn=null;agStart(); // 탈의실에서 고른 캐릭터 · 망토
   if(SPEEDRUN&&!nickNow()){toast('⏱ 스피드런은 <b>로그인</b>해야 할 수 있어요 (랭킹 때문)');openWard();return;}
   $('loading').style.display='flex';
   {const kd=(save&&save.flags&&save.flags.kind)||(MP.srvPub&&MP.srvPub.kind)||'';if(kd==='rp'&&!ORG_FORCED&&!MOD_RAN.some(m=>/🪖 조직 \(팀/.test(m.code||''))){ORG_FORCED=true;orgLatest({name:'🪖 조직 (조직 RP 서버)',code:''});setTimeout(()=>toast('🪖 조직 RP 서버라서 <b>조직 모드</b>를 켰어요'),1500);}} // 🪖 조직 RP 서버는 조직.js 를 꼭 켬 (안 넣어 뒀어도 · 늘 최신판)
@@ -10690,7 +10707,7 @@ function runCmd0(line){const a=line.slice(1).trim().split(/\s+/).map((w,i)=>i&&/
     case 'roll':case '주사위':{const f=Math.max(2,Math.min(1000,Math.floor(+a[0]||6))),r=1+Math.floor(Math.random()*f);cmdOut(`🎲 ${f}면 주사위: <b>${r}</b>`);if(MP.on)mpSend({t:'c',n:'🎲',m:`${MP.me.nick}: ${r} (${f}면)`});break;}
     case 'flip':case '동전':{const r=Math.random()<.5?'앞면':'뒷면';cmdOut(`🪙 <b>${r}</b>`);if(MP.on)mpSend({t:'c',n:'🪙',m:`${MP.me.nick}: ${r}`});break;}
     case 'clock':case '시각':cmdOut('🕒 '+new Date().toLocaleString('ko-KR',{month:'long',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit'}));break;
-    case 'say':case '알림':{const t=a.join(' ').slice(0,120);if(!t){cmdOut('/say 글',1);break;}const n=MP.on&&MP.me.nick?MP.me.nick:'';sayShow(n,t);if(MP.on)mpSend({t:'say',n,m:t});break;} // 📢 모두의 화면에 안내 (반투명 검은 띠 · 흰 글씨)
+    case 'say':case '알림':{const t=a.join(' ').slice(0,120);if(!t){cmdOut('/say 글',1);break;}const n=MP.on&&MP.me.nick?MP.me.nick:'';flCheck(t).then(f=>{if(!f.ok){cmdOut('🚫 '+mpEsc(f.why),1);return;}sayShow(n,t);if(MP.on)mpSend({t:'say',n,m:t});});break;} // 📢 모두의 화면에 안내 (반투명 검은 띠 · 흰 글씨)
     case 'ver':case '버전':{const v=(document.querySelector('#title .help.upd h4')||{}).textContent||'';cmdOut('CAVEBUILD '+((v.match(/v\d+\.\d+/)||[''])[0]));break;}
     case 'tphere':case 'tpall':case '부르기':{if(!MP.on||!MP.host){cmdOut('멀티플레이 방장만 쓸 수 있어요',1);break;}const L=[...MP.conns].filter(q=>q.P&&(c==='tpall'||q.P.nick.toLowerCase()===(a[0]||'').toLowerCase()));
       if(!L.length){cmdOut(c==='tpall'?'방에 친구가 없어요':'그 사람을 찾지 못했어요 · /list',1);break;}for(const q of L)q.send({t:'tpto',x:P.x,y:P.y+.1,z:P.z});cmdOut(`🧲 ${L.map(q=>mpEsc(q.P.nick)).join(' · ')} 님을 불렀어요`);break;}
@@ -10882,7 +10899,7 @@ $('mpChat').addEventListener('keydown',e=>{if(!AT.on||e.isComposing)return;
   else if(e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();atHide();}});
 $('mpChat').addEventListener('keydown',e=>{e.stopPropagation();if(e.isComposing)return;
   if(e.code==='Escape'){e.preventDefault();mpChatClose();}
-  else if(e.key==='Enter'){e.preventDefault();const m=$('mpChat').value.trim().slice(0,80);/* 💻 명령어는 맨 앞이 / 일 때만 */$('mpChat').style.display='none';if(m[0]==='/')runCmd(m);else if(m&&MP.on){mpSend({t:'c',n:MP.me.nick,m});mpChatShow(MP.me.nick,m);}else if(m)toast('💻 명령어는 <b>/</b> 로 시작해요 · <b>/help</b>');mpChatClose();}}); // 명령어를 먼저 실행 → 창이 열렸으면 마우스를 안 잠금
+  else if(e.key==='Enter'){e.preventDefault();const m=$('mpChat').value.trim().slice(0,80);/* 💻 명령어는 맨 앞이 / 일 때만 */$('mpChat').style.display='none';if(m[0]==='/')runCmd(m);else if(m&&MP.on){flCheck(m).then(f=>{if(!f.ok){toast('🚫 '+mpEsc(f.why));return;}if(MP.on){mpSend({t:'c',n:MP.me.nick,m});mpChatShow(MP.me.nick,m);}});}else if(m)toast('💻 명령어는 <b>/</b> 로 시작해요 · <b>/help</b>');mpChatClose();}}); // 명령어를 먼저 실행 → 창이 열렸으면 마우스를 안 잠금
 $('mpChat').addEventListener('keyup',e=>e.stopPropagation());
 $('mpChatBtn').onclick=e=>{e.preventDefault();mpChatOpen();};
 // 일시정지 → 🌐 멀티플레이 창
@@ -10997,7 +11014,7 @@ $('setGfx').onclick=e=>{const b=e.target.closest('button');if(!b)return;HQ.set(b
 
 let srLast=0;const fmtT=ms=>{ms=Math.max(0,ms|0);const h=ms/3600000|0,m=(ms/60000|0)%60,s2=(ms/1000|0)%60;return `${h}:${String(m).padStart(2,'0')}:${String(s2).padStart(2,'0')}.${String(ms%1000).padStart(3,'0')}`;}; // 스톱워치
 function frame(now){
-  requestAnimationFrame(frame);wdFrame(now);chatTick(now);
+  requestAnimationFrame(frame);wdFrame(now);chatTick(now);if(AG_STOP)paused=true; // ⏰ 게임 시간이 끝났으면 멈춘 채로
   const dt=Math.min(.05,(now-last)/1000);last=now;timeU.value=now/1000%3600; // 물·용암 움직임
   if(SPEEDRUN&&running&&world.sr&&!world.sr.done)world.sr.ms+=Math.min(1000,now-(srLast||now));srLast=now; // ⏱ 세계에 있는 동안 계속 흐름 (일시정지 중에도)
   fpsA+=dt;fpsN++;if(fpsA>.5){fps=Math.round(fpsN/fpsA);fpsA=0;fpsN=0;}if(running)gqTick(dt);
