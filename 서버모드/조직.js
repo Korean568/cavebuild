@@ -219,7 +219,7 @@ if (CB.maxHp) CB.maxHp(() => { if (!CB.players || !CB.players().length) return n
 //   CLKKY ARMY 계급 25순위 (위 → 아래): 원수 · 합동참모의장 · 참모총장 · 해병대 사령관 · 대장 · 중장 · 소장 · 대령 · 중령 · 소령 · 주임원사 · 대위 · 중위 · 소위 · 원사 · 상사 · 중사 · 하사 · 병장 · 상등병 · 일등병 · 이등병 · 훈련병 · 멤버 · 게스트
 //   원수(Marshal)는 대통령(게임의 창조자)만 · 합동참모의장(CJCS)은 운영진(국무총리 · 어드민)만 · 참모총장(Chief of Staff)이 일반 유저가 오를 수 있는 가장 높은 계급
 //   진급은 대장까지 · 해병대 사령관 · 참모총장은 대통령 · 운영진이 진급시켜요 · 입대하면 훈련병부터
-//   군대가 아닌 사람: 이등병(디스코드 서버 가입자는 무조건) · 멤버(겜토피아 공식 커뮤니티 CLKKY CITY 가입) · 게스트(미가입) — /계급 @닉 멤버|게스트 (OP)
+//   군대가 아닌 사람: 이등병(디스코드 서버 가입자는 무조건) · 멤버(게임토피아 공식 커뮤니티 CLKKY CITY 가입) · 게스트(미가입) — /계급 @닉 멤버|게스트 (OP)
 const RANKS = ['훈련병', '이등병', '일등병', '상등병', '병장', '하사', '중사', '상사', '원사', '소위', '중위', '대위', '주임원사', '소령', '중령', '대령', '소장', '중장', '대장', '해병대 사령관', '참모총장', '합동참모의장', '원수'];
 const OLD_RANKS = ['이등병', '일등병', '상등병', '병장', '하사', '중사', '상사', '원사', '소위', '중위', '대위', '소령', '중령', '대령', '소장', '중장', '대장', '원수']; // v26.293 전 계급 번호 (S.m[].mr 옮기기)
 const migR = (s) => { if (!s || s.rv >= 1) return; for (const k in s.m || {}) { const x = s.m[k]; if (x && typeof x.mr === 'number') { const i = RANKS.indexOf(OLD_RANKS[x.mr]); if (i >= 0) x.mr = Math.min(i, RANKS.indexOf('참모총장')); } } s.rv = 1; }; // 저장된 객체를 바로 고침 (한 번만)
@@ -283,7 +283,7 @@ function rankOf(nick) { // 머리 위 · 안내판에 뜨는 계급: 군사계�
   const st = S.st[nick];
   const i = mrOf(nick); if (i >= 0) { if (RANKS[i] !== '참모총장') return RANKS[i]; const b = (S.m[nick] || {}).br, o = teamOf(nick); return (['육군', '해군', '공군'].includes(b) ? b : o === '해군' || o === '해병대' ? '해군' : o === '공군' ? '공군' : '육군') + '참모총장'; } // 🎖 육 · 해 · 공군참모총장 (처음 고른 군)
   if (S.dc[nick]) return '훈련병'; // 💬 디스코드 서버 가입자는 훈련병부터 (군대가 아니어도)
-  return st === '멤버' || S.cm[nick] ? '멤버' : '게스트'; // 🏙 겜토피아 공식 커뮤니티 가입 → 멤버 · 아니면 게스트
+  return st === '멤버' || S.cm[nick] ? '멤버' : '게스트'; // 🏙 게임토피아 공식 커뮤니티 가입 → 멤버 · 아니면 게스트
 }
 function setTeam(nick, o) { if (!ARMY.includes(o)) { delete S.leave[nick]; if (S.m[nick]) delete S.m[nick].mr; } if (S.m[nick]) { delete S.m[nick].sw; delete S.m[nick].self; } const x = S.m[nick]; if (o === '시민') { if (x) { x.o = '시민'; } else return; } else if (x) x.o = o; else S.m[nick] = { o, r: 0, p: 0 }; noteBranch(S.m[nick], o); }
 const BRANCH = { '육군': '육군', '해군': '해군', '해병대': '해군', '공군': '공군' }; // 🪖 처음 들어간 군 (헌병 전투복 무늬 · 2사단 · 3사단)
@@ -499,10 +499,10 @@ function apply(op, a, from, fromOp, fromDiscord) {
       save();
       return CB.say(`🔁 ${from} 님이 팀을 바꿨어요 → ${ORGS[o].ico} ${tagOf(o)}`);
     }
-    case 'dc': { // 🎖 디스코드 서버 가입(→ 이등병) · 겜토피아 공식 커뮤니티 가입(→ 멤버) 여부 (내 게임이 알려 줌)
+    case 'dc': { // 🎖 디스코드 서버 가입(→ 이등병) · 게임토피아 공식 커뮤니티 가입(→ 멤버) 여부 (내 게임이 알려 줌)
       if (!from) return;
       if (fromDiscord) S.dc[from] = 1; else delete S.dc[from];
-      if (a.c) S.cm[from] = 1; else delete S.cm[from]; // 🏙 겜토피아 공식 커뮤니티 가입 → 멤버
+      if (a.c) S.cm[from] = 1; else delete S.cm[from]; // 🏙 게임토피아 공식 커뮤니티 가입 → 멤버
       if (a.b) { // 💎 디스코드 서버 부스터(VIP) → 사단장(VIP) 자동 배정 (더 높거나 묶인 사람은 그대로)
         S.vip[from] = 1; const t = teamOf(from);
         if (!S.vipAuto[from] && from !== ownerNick() && !locked(from) && !(S.jail[from] > 0) && lvOf(from) < ORGS['사단장'].lv) { S.vipAuto[from] = t; setTeam(from, '사단장'); sendKit(from); CB.say(`💎 ${from} 님이 디스코드 서버 부스터(VIP)라서 🎗 사단장(VIP)이 됐어요!`); }
@@ -2146,7 +2146,7 @@ CB.command('계급', '/계급 — 🎖 계급표 · 군대 팀원들의 계급 �
   if (a[0]) return req('promote', { who: a[0], tmc: 1 }); // 🎖 조교(Assistant) 이상: /계급 @닉 → 바로 한 단계 진급
   const en = (r) => `${r}(${RANK_EN[r]})`;
   c.say(`🎖 ${ARMY_NAME} 계급 (위 → 아래): ` + [...RANKS].reverse().map((r) => (r === '참모총장' ? '육 · 해 · 공군참모총장(Chief of Staff)' : en(r))).join(' · '));
-  c.say('원수는 대통령(창조자)만 · 합동참모의장은 운영진(국무총리 · 어드민)만 · 육 · 해 · 공군참모총장이 일반 유저의 가장 높은 계급 · 진급은 대장까지 (해병대 사령관 · 참모총장은 합동참모의장 · 원수만 줄 수 있어요) · 입대하면 훈련병부터 · 군대가 아닌 사람: ' + ['멤버', '게스트'].map(en).join(' · ') + ' · 💬 디스코드 서버 가입자는 훈련병부터 · ⏱ 게임 20분마다 진급 가능 · 조교 이상은 /계급 @닉 으로 바로 진급 · 🏙 멤버 = 겜토피아 공식 커뮤니티 CLKKY CITY 가입');
+  c.say('원수는 대통령(창조자)만 · 합동참모의장은 운영진(국무총리 · 어드민)만 · 육 · 해 · 공군참모총장이 일반 유저의 가장 높은 계급 · 진급은 대장까지 (해병대 사령관 · 참모총장은 합동참모의장 · 원수만 줄 수 있어요) · 입대하면 훈련병부터 · 군대가 아닌 사람: ' + ['멤버', '게스트'].map(en).join(' · ') + ' · 💬 디스코드 서버 가입자는 훈련병부터 · ⏱ 게임 20분마다 진급 가능 · 조교 이상은 /계급 @닉 으로 바로 진급 · 🏙 멤버 = 게임토피아 공식 커뮤니티 CLKKY CITY 가입');
   const L = Object.keys(S.m).filter((n) => ARMY.includes(teamOf(n))).sort((p, q) => mrOf(q) - mrOf(p));
   if (ownerNick()) c.say(`👑 ${ownerNick()} · ${en(RANKS[RANKS.length - 1])} · 대통령`);
   for (const n of L.slice(0, 30)) c.say(`🎖 ${n} · ${en(rankOf(n))} · ${ORGS[teamOf(n)].ico} ${tagOf(teamOf(n))}`);
