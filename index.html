@@ -336,7 +336,9 @@ body.mobile #toasts{top:72px}
   </div>
   <div class="help upd">
     <div style="opacity:.75;font-size:12px">버전 = v연도.업데이트 순서</div>
-    <h4>🆕 v26.304 — Ŧ 트릭스 기호</h4>
+    <h4>🆕 v26.305 — 🔑 TRIBE(글벗) 계정 하나로 로그인</h4>
+    <ul><li>🔑 탈의실 로그인이 <b>TRIBE(글벗) 아이디 · 비밀번호</b> 하나로 바뀌었어요 · 예전 케이브빌드 닉네임 · 비밀번호도 그대로 돼요</li><li>✨ 회원가입은 글벗 가입 화면에서 해요 (트라이브로 · 글벗으로 · 연동하기 버튼은 없어졌어요)</li></ul>
+    <h4>v26.304 — Ŧ 트릭스 기호</h4>
     <ul><li>Ŧ 트릭스 기호가 <b>Ŧ</b> 로 바뀌었어요 (게임 · 허브)</li></ul>
     <h4>v26.303 — 🕹️ 겜토피아 → 게임토피아</h4>
     <ul><li>🕹️ 한국어 이름이 <b>게임토피아</b>로 바뀌었어요 (영어 GAMETOPIA · 주소는 그대로)</li><li>🤖 게임토피아에 올린 게임은 수위 봇 검사(약 1분)가 끝나야 다른 사람에게 보여요</li></ul>
@@ -2345,7 +2347,9 @@ const HELP_EN=`
 `;
 const UPD_EN=`
     <div style="opacity:.75;font-size:12px">Version = v(year).(update number)</div>
-    <h4>🆕 v26.304 — Ŧ TRIX symbol</h4>
+    <h4>🆕 v26.305 — 🔑 One TRIBE (GeulBeot) login</h4>
+    <ul><li>🔑 Wardrobe login now uses one <b>TRIBE (GeulBeot) ID and password</b> · old CAVEBUILD nicknames and passwords still work</li><li>✨ Sign up on the GeulBeot sign-up page (the Tribe, GeulBeot and link buttons are gone)</li></ul>
+    <h4>v26.304 — Ŧ TRIX symbol</h4>
     <ul><li>Ŧ The coin symbol is now <b>Ŧ</b> (game · hub)</li></ul>
     <h4>v26.303 — 🕹️ Korean name 게임토피아</h4>
     <ul><li>🕹️ GAMETOPIA's Korean name is now <b>게임토피아</b> (English name and address unchanged)</li><li>🤖 Games uploaded to GAMETOPIA are shown to others only after the moderation bot check (about 1 minute)</li></ul>
@@ -4783,11 +4787,11 @@ function renderWard(){const w=wdGet(),el=$('wdIn'),esc=t=>String(t).replace(/[<>
   const sel=w.sel==='default'||w.chars.some(c=>c.id===w.sel)?w.sel:'default',url=sel==='default'?DEFAULT_SKIN:w.chars.find(c=>c.id===sel).skin,nk=nickNow();
   el.innerHTML=`<h2>👕 탈의실</h2><div class="wrow"><div class="wprev"><canvas class="big" id="wdF" width="160" height="320"></canvas><canvas class="big" id="wdB" width="160" height="320"></canvas></div><div class="wside">
     <h3>👤 계정 <small style="color:#aaa;font-weight:normal">(서버에 저장 · 어느 PC에서든 로그인 · 로그인해야 망토를 얻고 입어요)</small></h3>${CB_ONSITE?'':'<div style="background:#4a3a14;border-radius:6px;padding:6px 8px;font-size:13px;margin-bottom:6px">⚠ 여기는 미리보기(아티팩트)라 로그인이 안 돼요. <a href="https://korean568.github.io/cavebuild/?play=1" target="_blank" style="color:#ffe066">게임 주소에서 열기</a></div>'}${nk?`<div style="display:flex;align-items:center;gap:8px;font-size:15px">👤 <b>${esc(nk)}</b> <span style="color:#8ae86a;font-size:13px">로그인됨</span><button class="wb gray" id="wdOut" style="margin:0 0 0 auto">로그아웃</button></div>
-      <div style="font-size:13px;margin-top:4px">🔗 트라이브: ${ACC.tribe?'<b style="color:#8ae86a">연동됨</b>':'<a href="#" data-lk="tribe" style="color:#ffe066">연동하기</a>'} · 글벗: ${ACC.geulbeot?'<b style="color:#8ae86a">연동됨</b>':'<a href="#" data-lk="geul" style="color:#ffe066">연동하기</a>'}</div>
+      <div style="font-size:13px;margin-top:4px;color:#aaa">🔑 TRIBE(글벗) 계정 하나로 TRIBE 사이트 어디서든 로그인돼요</div>
       ${wdLink?`<div style="background:#1e1e22;border-radius:6px;padding:6px 8px;margin-top:6px"><label>${wdLink==='tribe'?'트라이브':'글벗'} 아이디<input type="text" id="wdLN" maxlength="20" style="flex:1"></label><label>비밀번호<input type="password" id="wdLP" maxlength="72" style="flex:1"></label><button class="wb" id="wdLGo">🔗 연동</button><button class="wb gray" id="wdLNo">취소</button></div>`:''}`
-      :`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px">${[['in','로그인'],['up','회원가입'],['tribe','트라이브로'],['geul','글벗으로']].map(([m,t])=>`<button class="wb${wdMode===m?'':' gray'}" data-am="${m}" style="margin:0">${t}</button>`).join('')}</div>
-      <label>${wdMode==='tribe'?'트라이브 아이디':wdMode==='geul'?'글벗 아이디':'닉네임'}<input type="text" id="wdN" maxlength="20" placeholder="${wdMode==='up'?'2~12자':''}" style="flex:1"></label><label>비밀번호<input type="password" id="wdP" maxlength="72" style="flex:1"></label>${wdMode==='up'?'<label>비밀번호 확인<input type="password" id="wdP2" maxlength="72" style="flex:1"></label>':''}
-      <button class="wb" id="wdGo">${wdBusy?'⏳ 기다려 주세요…':{in:'🔑 로그인',up:'✨ 회원가입',tribe:'🔗 트라이브 계정으로 로그인',geul:'🔗 글벗 계정으로 로그인'}[wdMode]}</button>`}<div id="wdNm" style="font-size:13px;min-height:18px;color:${wdMsg.startsWith('✅')?'#8ae86a':'#ff8a8a'}">${wdMsg}</div>${nk?'':`<div style="font-size:12px;color:#aaa">${{in:'계정이 없으면 <b>회원가입</b>, 트라이브(플벗 · 볼벗 · 듣벗) · 글벗 계정이 있으면 그걸로도 들어올 수 있어요.',up:'이미 계정이 있으면 <b>로그인</b>을 눌러요.',tribe:'트라이브(플벗 · 볼벗 · 듣벗) 아이디 · 비밀번호로 들어와요. 처음이면 케이브빌드 계정이 자동으로 만들어져요.',geul:'글벗 아이디 · 비밀번호로 들어와요. 처음이면 케이브빌드 계정이 자동으로 만들어져요.'}[wdMode]}</div>`}
+      :`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px"><button class="wb" style="margin:0">🔑 로그인</button><a class="wb gray" href="https://geulbeot-rho.vercel.app/signup" target="_blank" rel="noopener" style="margin:0;text-decoration:none;color:inherit">✨ 회원가입 (글벗)</a></div>
+      <label>TRIBE(글벗) 아이디<input type="text" id="wdN" maxlength="40" style="flex:1"></label><label>비밀번호<input type="password" id="wdP" maxlength="72" style="flex:1"></label>
+      <button class="wb" id="wdGo">${wdBusy?'⏳ 기다려 주세요…':'🔑 로그인'}</button>`}<div id="wdNm" style="font-size:13px;min-height:18px;color:${wdMsg.startsWith('✅')?'#8ae86a':'#ff8a8a'}">${wdMsg}</div>${nk?'':`<div style="font-size:12px;color:#aaa">이제 <b>TRIBE(글벗) 계정 하나</b>로 로그인해요 · 예전 케이브빌드 닉네임 · 비밀번호도 그대로 돼요 · 계정이 없으면 <a href="https://geulbeot-rho.vercel.app/signup" target="_blank" rel="noopener" style="color:#ffe066">글벗에서 가입</a>해요</div>`}
     <h3>🧍 캐릭터</h3><div class="wgrid" id="wdChars"></div><button class="wb" id="wdNew">➕ 캐릭터 만들기</button>
     <h3>🧥 망토 <small style="color:#aaa;font-weight:normal">(탈의실에서만 · 🔑 로그인한 계정으로 획득해야 입을 수 있어요)</small></h3><div class="wgrid" id="wdCapes"></div></div></div>
     <div style="text-align:center"><button class="wb gray" id="wdClose">닫기</button></div>`;
@@ -4799,7 +4803,7 @@ function renderWard(){const w=wdGet(),el=$('wdIn'),esc=t=>String(t).replace(/[<>
         busy(async()=>{const d=await cbApi({action:'link',token:accToken(),kind,handle:h,password:pw});accSave(d.user);wdLink=null;},'✅ 연동했어요 — 이제 그 계정으로도 로그인돼요');};
       $('wdLGo').onclick=go;for(const id of ['wdLN','wdLP'])$(id).onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();go();}};}}
   else{el.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>{wdMode=b.dataset.am;wdMsg='';renderWard();});
-    $('wdGo').onclick=()=>{const n=$('wdN').value.trim(),pw=$('wdP').value;if(wdMode==='up'&&pw!==$('wdP2').value){wdMsg='❌ 비밀번호 확인이 달라요';renderWard();$('wdN').value=n;return;}
+    $('wdGo').onclick=()=>{const n=$('wdN').value.trim(),pw=$('wdP').value;wdMode='in';
       busy(async()=>{const u=await accAuth(wdMode,n,pw);toast(`👤 <b>${esc(u.nick)}</b> 님, 환영해요!`);wdMode='in';},'✅ '+(wdMode==='up'?'회원가입 완료! 로그인됐어요':'로그인했어요'));};
     for(const id of ['wdN','wdP','wdP2'])if($(id))$(id).onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('wdGo').click();}};} // 엔터로도
   const list=[{id:'default',name:'기본 캐릭터',skin:DEFAULT_SKIN},...w.chars];
