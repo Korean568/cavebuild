@@ -336,7 +336,9 @@ body.mobile #toasts{top:72px}
   </div>
   <div class="help upd">
     <div style="opacity:.75;font-size:12px">버전 = v연도.업데이트 순서</div>
-    <h4>🆕 v26.306 — 🔑 TRIBE 로그인 화면으로 로그인</h4>
+    <h4>🆕 v26.307 — 🔑 새 TRIBE 로그인 · 회원가입 화면</h4>
+    <ul><li>🔑 「TRIBE 로그인 화면으로」 · 「✨ 회원가입 (TRIBE)」 가 새 TRIBE 로그인 · 회원가입 화면으로 이어져요</li></ul>
+    <h4>v26.306 — 🔑 TRIBE 로그인 화면으로 로그인</h4>
     <ul><li>🔑 탈의실 · 허브의 「TRIBE 로그인 화면으로」를 누르면 글벗 로그인 화면에 다녀와서 바로 로그인돼요 (이미 글벗에 로그인돼 있으면 「계속 · 다른 계정 · 취소」를 먼저 물어봐요)</li></ul>
     <h4>v26.305 — 🔑 TRIBE(글벗) 계정 하나로 로그인</h4>
     <ul><li>🔑 탈의실 로그인이 <b>TRIBE(글벗) 아이디 · 비밀번호</b> 하나로 바뀌었어요 · 예전 케이브빌드 닉네임 · 비밀번호도 그대로 돼요</li><li>✨ 회원가입은 글벗 가입 화면에서 해요 (트라이브로 · 글벗으로 · 연동하기 버튼은 없어졌어요)</li></ul>
@@ -2349,7 +2351,9 @@ const HELP_EN=`
 `;
 const UPD_EN=`
     <div style="opacity:.75;font-size:12px">Version = v(year).(update number)</div>
-    <h4>🆕 v26.306 — 🔑 Log in via the TRIBE login page</h4>
+    <h4>🆕 v26.307 — 🔑 New TRIBE login · sign-up pages</h4>
+    <ul><li>🔑 「TRIBE login page」 and 「✨ Sign up (TRIBE)」 now open the new TRIBE login and sign-up pages</li></ul>
+    <h4>v26.306 — 🔑 Log in via the TRIBE login page</h4>
     <ul><li>🔑 「TRIBE login page」 in the wardrobe and hub takes you to the GeulBeot login page and logs you in when you come back (if you're already logged in there, it asks first: continue · other account · cancel)</li></ul>
     <h4>v26.305 — 🔑 One TRIBE (GeulBeot) login</h4>
     <ul><li>🔑 Wardrobe login now uses one <b>TRIBE (GeulBeot) ID and password</b> · old CAVEBUILD nicknames and passwords still work</li><li>✨ Sign up on the GeulBeot sign-up page (the Tribe, GeulBeot and link buttons are gone)</li></ul>
@@ -4793,9 +4797,9 @@ function renderWard(){const w=wdGet(),el=$('wdIn'),esc=t=>String(t).replace(/[<>
     <h3>👤 계정 <small style="color:#aaa;font-weight:normal">(서버에 저장 · 어느 PC에서든 로그인 · 로그인해야 망토를 얻고 입어요)</small></h3>${CB_ONSITE?'':'<div style="background:#4a3a14;border-radius:6px;padding:6px 8px;font-size:13px;margin-bottom:6px">⚠ 여기는 미리보기(아티팩트)라 로그인이 안 돼요. <a href="https://korean568.github.io/cavebuild/?play=1" target="_blank" style="color:#ffe066">게임 주소에서 열기</a></div>'}${nk?`<div style="display:flex;align-items:center;gap:8px;font-size:15px">👤 <b>${esc(nk)}</b> <span style="color:#8ae86a;font-size:13px">로그인됨</span><button class="wb gray" id="wdOut" style="margin:0 0 0 auto">로그아웃</button></div>
       <div style="font-size:13px;margin-top:4px;color:#aaa">🔑 TRIBE(글벗) 계정 하나로 TRIBE 사이트 어디서든 로그인돼요</div>
       ${wdLink?`<div style="background:#1e1e22;border-radius:6px;padding:6px 8px;margin-top:6px"><label>${wdLink==='tribe'?'트라이브':'글벗'} 아이디<input type="text" id="wdLN" maxlength="20" style="flex:1"></label><label>비밀번호<input type="password" id="wdLP" maxlength="72" style="flex:1"></label><button class="wb" id="wdLGo">🔗 연동</button><button class="wb gray" id="wdLNo">취소</button></div>`:''}`
-      :`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px"><button class="wb" id="wdSso" style="margin:0">🔑 TRIBE 로그인 화면으로</button><a class="wb gray" href="https://geulbeot-rho.vercel.app/signup" target="_blank" rel="noopener" style="margin:0;text-decoration:none;color:inherit">✨ 회원가입 (글벗)</a></div>
+      :`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px"><button class="wb" id="wdSso" style="margin:0">🔑 TRIBE 로그인 화면으로</button><a class="wb gray" href="https://tribe-signup.vercel.app/" target="_blank" rel="noopener" style="margin:0;text-decoration:none;color:inherit">✨ 회원가입 (TRIBE)</a></div>
       <label>TRIBE(글벗) 아이디<input type="text" id="wdN" maxlength="40" style="flex:1"></label><label>비밀번호<input type="password" id="wdP" maxlength="72" style="flex:1"></label>
-      <button class="wb" id="wdGo">${wdBusy?'⏳ 기다려 주세요…':'🔑 로그인'}</button>`}<div id="wdNm" style="font-size:13px;min-height:18px;color:${wdMsg.startsWith('✅')?'#8ae86a':'#ff8a8a'}">${wdMsg}</div>${nk?'':`<div style="font-size:12px;color:#aaa">이제 <b>TRIBE(글벗) 계정 하나</b>로 로그인해요 · 예전 케이브빌드 닉네임 · 비밀번호도 그대로 돼요 · 계정이 없으면 <a href="https://geulbeot-rho.vercel.app/signup" target="_blank" rel="noopener" style="color:#ffe066">글벗에서 가입</a>해요</div>`}
+      <button class="wb" id="wdGo">${wdBusy?'⏳ 기다려 주세요…':'🔑 로그인'}</button>`}<div id="wdNm" style="font-size:13px;min-height:18px;color:${wdMsg.startsWith('✅')?'#8ae86a':'#ff8a8a'}">${wdMsg}</div>${nk?'':`<div style="font-size:12px;color:#aaa">이제 <b>TRIBE(글벗) 계정 하나</b>로 로그인해요 · 예전 케이브빌드 닉네임 · 비밀번호도 그대로 돼요 · 계정이 없으면 <a href="https://tribe-signup.vercel.app/" target="_blank" rel="noopener" style="color:#ffe066">TRIBE에서 가입</a>해요</div>`}
     <h3>🧍 캐릭터</h3><div class="wgrid" id="wdChars"></div><button class="wb" id="wdNew">➕ 캐릭터 만들기</button>
     <h3>🧥 망토 <small style="color:#aaa;font-weight:normal">(탈의실에서만 · 🔑 로그인한 계정으로 획득해야 입을 수 있어요)</small></h3><div class="wgrid" id="wdCapes"></div></div></div>
     <div style="text-align:center"><button class="wb gray" id="wdClose">닫기</button></div>`;
@@ -6356,7 +6360,7 @@ function accSave(user,token){ACC=user;try{if(token)localStorage.setItem(TKEY,tok
 function legacyOwned(nick){try{const w=JSON.parse(localStorage.getItem('cavebuild-wardrobe')||'{}')||{},o=w.owned||{};return [...new Set([...(o[nick]||[]),...(w.unlocked||[])])];}catch(e){return [];}} // 서버로 옮기기 전 이 PC에서 얻은 망토 → 계정에 합침
 async function accAuth(kind,nick,pw){const owned=legacyOwned((nick||'').trim()),body=kind==='up'?{action:'signup',nick,password:pw,owned}:kind==='in'?{action:'login',nick,password:pw,owned}:{action:kind==='tribe'?'tribe_login':'geulbeot_login',handle:nick,password:pw,owned};
   const d=await cbApi(body);accSave(d.user,d.token);return d.user;}
-function ssoGo(){location.href='https://geulbeot-rho.vercel.app/api/tribe/sso?back='+encodeURIComponent(location.href.split('#')[0]);}
+function ssoGo(){location.href='https://tribe-login.vercel.app/?back='+encodeURIComponent(location.href.split('#')[0]);}
 (function(){const m=/[#&]tribe_sso=([^&]+)/.exec(location.hash);if(!m)return;try{history.replaceState(null,'',location.href.split('#')[0]);}catch(e){}
   cbApi({action:'sso',code:decodeURIComponent(m[1])}).then(d=>{accSave(d.user,d.token);try{refreshWard();toast(`👤 <b>${esc(d.user.nick)}</b> 님, 환영해요!`);}catch(e){}}).catch(e=>{try{toast('❌ '+e.message);}catch(x){}});})();
 function logOut(){const t=accToken();if(t)cbApi({action:'logout',token:t}).catch(()=>{});try{localStorage.removeItem(TKEY);localStorage.removeItem(ACCK);localStorage.removeItem(NKEY);}catch(e){}ACC=null;NICK='';}
